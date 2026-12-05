@@ -45,7 +45,7 @@
     "isNew": true,
     "emoji": "",
     "bg": null,
-    "ebay": "",
+    "ebay": null,
     "model": null,
     "modelCredit": null,
     "modelCreditUrl": null,
@@ -54,7 +54,7 @@
       "photos/inventario/The%20Script%20--%20bdb989107c4e/discogs-37278012-cover-6c5933194b91aa71.webp",
       "photos/inventario/The%20Script%20--%20bdb989107c4e/discogs-37278012-cover-eded0c003addccfa.webp"
     ],
-    "subcat": "Cassette",
+    "subcat": "CD",
     "artist": "The Script",
     "label": "Phonogenic, RCA Label Group, Sony Music",
     "year": "2008",

@@ -613,6 +613,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);background:l
   .grid-header{margin-bottom:12px}
 }
 </style>
+<style id="rv-venduti-css">#rvAvailChip{display:none!important}.rv-venduti{margin:56px 0 0;padding:28px 0 0;border-top:1px solid rgba(255,255,255,.55)}.rv-vend-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:22px}.rv-vend-head h2{margin:0;font-size:22px;font-weight:900;letter-spacing:-.01em;color:var(--ink)}.rv-vend-head p{margin:0;flex:1 1 280px;font-size:13px;color:var(--muted)}.rv-vend-btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;border-radius:999px;cursor:pointer}.rv-vend-btn:hover{background:var(--ink);color:#fff}.rv-vend-cat{margin:26px 0 12px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}.rv-vend-cat span{opacity:.6;margin-left:6px}.rv-vend-grid{grid-template-columns:repeat(5,1fr)!important;gap:14px!important}.rv-vend-grid .product-card{opacity:.78;filter:grayscale(.35)}.rv-vend-grid .product-card:hover{opacity:1;filter:none}@media(max-width:1000px){.rv-vend-grid{grid-template-columns:repeat(3,1fr)!important}}@media(max-width:660px){.rv-vend-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}.rv-venduti{margin-top:36px;padding-top:20px}.rv-vend-head h2{font-size:19px}.rv-vend-btn{width:100%}}</style>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -628,7 +629,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);background:l
 <div class="cursor dot" id="cursorDot"></div>
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="index.html">
+    <a class="brand" href="/">
       <img src="logo.png" alt="Logo Ramacciato Vintage" width="32" height="32" decoding="async">
       <span class="brand-text" aria-label="Ramacciato Vintage"><span class="lw">R</span><span class="lw">a</span><span class="lw">m</span><span class="lw">a</span><span class="lw">c</span><span class="lw">c</span><span class="lw">i</span><span class="lw">a</span><span class="lw">t</span><span class="lw">o</span><span class="lw">&nbsp;</span><span class="lw accent">V</span><span class="lw accent">i</span><span class="lw accent">n</span><span class="lw accent">t</span><span class="lw accent">a</span><span class="lw accent">g</span><span class="lw accent">e</span></span>
     </a>
@@ -773,6 +774,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);background:l
       <span>Le immagini sono fornite da <a href="https://www.discogs.com" target="_blank" rel="noopener">Discogs</a> a scopo illustrativo. I prodotti fisici possono differire dall'immagine.</span>
     </div>
     <div class="product-grid" id="productGrid"></div>
+    <section id="rvVenduti" class="rv-venduti" hidden aria-label="Articoli venduti"></section>
   </div>
 </div>
 </main>
@@ -790,8 +792,8 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);background:l
         <ul class="foot-links">
           <li><a href="shop.html">Shop</a></li>
           <li><a href="mercatini.html">Mercatini</a></li>
-          <li><a href="index.html#collezioni">Categorie</a></li>
-          <li><a href="index.html#acquista">Come acquistare</a></li><li><a href="faq.html">FAQ e spedizioni</a></li>
+          <li><a href="/#collezioni">Categorie</a></li>
+          <li><a href="/#acquista">Come acquistare</a></li><li><a href="faq.html">FAQ e spedizioni</a></li>
         </ul>
       </div>
       <div>
@@ -949,7 +951,7 @@ function rvSottocatGiochi(prods,sub){var L=sub.videogiochi=sub.videogiochi||[];p
 
 
 function catLabel(c){return{videogiochi:'Videogiochi & Console',elettronica:'Elettronica Vintage',musica:'Vinili & Musica',libri:'Libri Curiosi',oggetti:'Oggetti Vintage',trading:'Trading Cards',dvd:'DVD & Film',moda:'Moda'}[c]||c}
-function getFiltered(){var l=PRODUCTS.slice();if(searchQuery){var sq=searchQuery.toLowerCase();l=l.filter(function(p){return (p.name+' '+(p.artist||'')+' '+(p.label||'')+' '+(p.platform||'')+' '+(p.publisher||'')).toLowerCase().indexOf(sq)>=0;});}if(activeCat!=='all')l=l.filter(function(p){return p.cat===activeCat});if(activeSubcat){if(activeSubcat2){l=l.filter(function(p){return p.subcat===activeSubcat2;});}else{var _sc=(SUBCATS_DATA[activeCat]||[]).filter(function(s){return s.id===activeSubcat;})[0];var _inc=_sc&&_sc.includes?_sc.includes:[activeSubcat];l=l.filter(function(p){return _inc.indexOf(p.subcat)>=0;});}}if(activeAvail==='available')l=l.filter(function(p){return!p.sold});if(activeSort==='price-asc')l.sort(function(a,b){return(a.price||0)-(b.price||0)});if(activeSort==='price-desc')l.sort(function(a,b){return(b.price||0)-(a.price||0)});if(activeSort==='new')l.sort(function(a,b){return(b.isNew?1:0)-(a.isNew?1:0)});if(activeSort==='az'||activeSort==='za'){var _k=function(p){return String(p.name||'').replace(/^the\s+/i,'');};l.sort(function(a,b){var r=_k(a).localeCompare(_k(b),'it',{sensitivity:'base'});return activeSort==='za'?-r:r;});}return l}
+function getFiltered(){var l=PRODUCTS.filter(function(p){return !p.sold;});if(searchQuery){var sq=searchQuery.toLowerCase();l=l.filter(function(p){return (p.name+' '+(p.artist||'')+' '+(p.label||'')+' '+(p.platform||'')+' '+(p.publisher||'')).toLowerCase().indexOf(sq)>=0;});}if(activeCat!=='all')l=l.filter(function(p){return p.cat===activeCat});if(activeSubcat){if(activeSubcat2){l=l.filter(function(p){return p.subcat===activeSubcat2;});}else{var _sc=(SUBCATS_DATA[activeCat]||[]).filter(function(s){return s.id===activeSubcat;})[0];var _inc=_sc&&_sc.includes?_sc.includes:[activeSubcat];l=l.filter(function(p){return _inc.indexOf(p.subcat)>=0;});}}if(activeAvail==='available')l=l.filter(function(p){return!p.sold});if(activeSort==='price-asc')l.sort(function(a,b){return(a.price||0)-(b.price||0)});if(activeSort==='price-desc')l.sort(function(a,b){return(b.price||0)-(a.price||0)});if(activeSort==='new')l.sort(function(a,b){return(b.isNew?1:0)-(a.isNew?1:0)});if(activeSort==='az'||activeSort==='za'){var _k=function(p){return String(p.name||'').replace(/^the\s+/i,'');};l.sort(function(a,b){var r=_k(a).localeCompare(_k(b),'it',{sensitivity:'base'});return activeSort==='za'?-r:r;});}return l}
 function renderGrid(){
   var _gs=document.getElementById('gridSearch');if(_gs){_gs.placeholder=activeCat==='all'?'Cerca nello shop...':'Cerca in '+catLabel(activeCat)+'...';if(document.activeElement!==_gs&&_gs.value!==searchQuery)_gs.value=searchQuery;}
   var _lbr=document.getElementById('libreriaBtn');if(_lbr){var _gl=activeCat==='videogiochi';_lbr.style.display=(activeCat==='musica'||_gl)?'':'none';_lbr.href=_gl?'shop-libreria-giochi.html':'shop-libreria.html';_lbr.textContent=(_gl?'\uD83C\uDFAE':'\uD83D\uDCBF')+' Vista libreria';}if(window.rvMobSync)rvMobSync();
@@ -975,12 +977,35 @@ function renderGrid(){
     var copieHtml=(p.copie&&p.copie>1&&!p.sold)?'<span class="product-copies">'+p.copie+' copie</span>':'';
     return'<div class="product-card'+(p.model?' product-card--3d':'')+' product-card--'+p.cat+'" data-id="'+p.id+'" tabindex="0" role="button"><div class="product-img">'+imgHtml+(p.sold?'<span class="product-sold-badge">Venduto</span>':'')+(p.isNew&&!p.sold?'<span class="product-new-badge">Nuovo</span>':'')+copieHtml+'</div><div class="product-body"><p class="product-cat">'+catLabel(p.cat)+(p.cat==='videogiochi'&&p._pf?' &middot; '+p._pf.sigla:'')+(p.model?' <span style="font-size:8px;opacity:.7;margin-left:4px">&#x2B55; 3D</span>':'')+'</p><p class="product-name">'+p.name+'</p>'+condHtml+'<p class="product-desc">'+(p.desc?(p.desc.substring(0,80)+'&hellip;'):'')+'</p><div class="product-footer">'+(p.sold?'<span class="rv-venduto">Venduto</span>':'<span class="product-price">&#x20AC; '+(p.price!==null&&p.price!==undefined?p.price:'-')+'</span>')+'<button class="product-buy-btn">+</button></div>'+(p.dettagliCondizioni?'<p class="product-difetti">&#x26A0; '+String(p.dettagliCondizioni).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];})+'</p>':'')+'</div></div>';
   }).join('');
-  ['all','videogiochi','elettronica','musica','libri','oggetti','trading','dvd','moda'].forEach(function(c){var el=document.getElementById('cnt-'+c);if(el)el.textContent=c==='all'?PRODUCTS.length:PRODUCTS.filter(function(p){return p.cat===c}).length});
+  ['all','videogiochi','elettronica','musica','libri','oggetti','trading','dvd','moda'].forEach(function(c){var el=document.getElementById('cnt-'+c);if(el)el.textContent=c==='all'?PRODUCTS.filter(function(p){return !p.sold}).length:PRODUCTS.filter(function(p){return p.cat===c&&!p.sold}).length});
   grid.querySelectorAll('.product-card').forEach(function(card){var fn=function(){openModal(parseInt(card.dataset.id))};card.addEventListener('click',fn);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')fn()});
     var mv=card.querySelector('model-viewer');
     if(mv){card.addEventListener('mouseenter',function(){mv.setAttribute('rotation-per-second','28deg');});card.addEventListener('mouseleave',function(){mv.setAttribute('rotation-per-second','0deg');});}
   });
 }
+/* Venduti ed esauriti: fuori dalla griglia, in una sezione a parte divisa solo per categoria principale */
+function rvRenderVenduti(){
+  var box=document.getElementById('rvVenduti');if(!box||typeof PRODUCTS==='undefined')return;
+  var T=window.rvT||String;
+  var L=PRODUCTS.filter(function(p){return p.sold&&p.cat!=='moda'&&(activeCat==='all'||p.cat===activeCat);});
+  if(searchQuery){var q=searchQuery.toLowerCase();L=L.filter(function(p){return (p.name+' '+(p.artist||'')+' '+(p.label||'')).toLowerCase().indexOf(q)>=0;});}
+  if(!L.length||activeCat==='moda'){box.hidden=true;box.innerHTML='';return;}
+  var G={},ord=[];L.forEach(function(p){if(!G[p.cat]){G[p.cat]=[];ord.push(p.cat);}G[p.cat].push(p);});
+  var aperto=box.getAttribute('data-open')==='1';
+  var h='<div class="rv-vend-head"><h2>'+T('Venduti ed esauriti')+'</h2><p>'+T('Pezzi unici già partiti: ecco cosa ti sei perso. Nuovi arrivi ogni settimana.')+'</p><button type="button" class="rv-vend-btn" id="rvVendBtn">'+T(aperto?'Nascondi i venduti':'Mostra i venduti')+' ('+L.length+')</button></div>';
+  if(aperto)ord.forEach(function(c){
+    h+='<h3 class="rv-vend-cat">'+T(catLabel(c))+'<span>'+G[c].length+'</span></h3><div class="product-grid rv-vend-grid">'+G[c].map(function(p){
+      var img=p.cover||(p.photos&&p.photos[0]);
+      var inner=img?'<div class="product-img-inner" style="background:#111;padding:0;overflow:hidden"><img src="'+img+'" alt="'+p.name+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>':'<div class="product-img-inner" style="background:'+(p.bg||'#eee')+'">'+(p.emoji||'')+'</div>';
+      return '<div class="product-card product-card--'+p.cat+'" data-id="'+p.id+'" tabindex="0" role="button"><div class="product-img">'+inner+'<span class="product-sold-badge">'+T('Venduto')+'</span></div><div class="product-body"><p class="product-cat">'+T(catLabel(p.cat))+'</p><p class="product-name">'+p.name+'</p>'+(p.condition?'<span class="product-condition">'+p.condition+'</span>':'')+'<div class="product-footer"><span class="rv-venduto">'+T('Venduto')+'</span></div></div></div>';
+    }).join('')+'</div>';
+  });
+  box.innerHTML=h;box.hidden=false;
+  document.getElementById('rvVendBtn').addEventListener('click',function(){box.setAttribute('data-open',aperto?'0':'1');rvRenderVenduti();if(!aperto)box.scrollIntoView({behavior:'smooth',block:'start'});});
+  box.querySelectorAll('.product-card').forEach(function(card){var fn=function(){openModal(parseInt(card.dataset.id))};card.addEventListener('click',fn);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')fn()});});
+}
+var _rvRenderGridBase=renderGrid;
+renderGrid=function(){var r=_rvRenderGridBase.apply(this,arguments);try{rvRenderVenduti();}catch(e){}return r;};
 function renderModa(list){
   var grid=document.getElementById('productGrid');
   document.getElementById('gridCount').textContent=list.length+' cap'+(list.length===1?'o':'i');
@@ -1272,7 +1297,7 @@ Promise.all(
     PRODUCTS=(data.prodotti||[]).filter(rvVisible);SUBCATS_DATA=data.sottocategorie||{};if(window.rvAdattaGestionale)PRODUCTS.forEach(function(p){rvAdattaGestionale(p,meta.mappa_gestionale||{},SUBCATS_DATA);});if(window.rvSottocatGiochi)rvSottocatGiochi(PRODUCTS,SUBCATS_DATA);/* "Nuovo" scade da solo dopo 7 giorni dalla prima pubblicazione (date in prodotto/novita.json, scritte da scripts/genera_seo.py) */(function(){var nov=results[results.length-1];if(!nov||Array.isArray(nov))return;var oggi=Date.now();PRODUCTS.forEach(function(p){var d=nov[String(p.id)];if(p.isNew&&d&&(oggi-Date.parse(d+'T00:00:00'))>=7*864e5)p.isNew=false;});})();
 (function(){
   // Popola contatori, non mostrare ancora prodotti
-  ['all','videogiochi','elettronica','musica','libri','oggetti','trading','dvd','moda'].forEach(function(c){var el=document.getElementById('cnt-'+c);if(el)el.textContent=c==='all'?PRODUCTS.length:PRODUCTS.filter(function(p){return p.cat===c}).length});
+  ['all','videogiochi','elettronica','musica','libri','oggetti','trading','dvd','moda'].forEach(function(c){var el=document.getElementById('cnt-'+c);if(el)el.textContent=c==='all'?PRODUCTS.filter(function(p){return !p.sold}).length:PRODUCTS.filter(function(p){return p.cat===c&&!p.sold}).length});
   document.getElementById('gridCount').textContent='-';
   document.getElementById('productGrid').innerHTML='<div class="empty-state" style="grid-column:1/-1"><p style="font-size:44px;margin-bottom:14px">&#x1F4E6;</p><p style="font-size:15px;font-weight:800;letter-spacing:-.02em">Seleziona una categoria</p><p style="font-size:13px;margin-top:8px;opacity:.5">Scegli dal carousel o dal menu laterale per scoprire i prodotti.</p></div>';
   function selectCat(cat,scroll){activeCat=cat;activeSubcat=null;activeSubcat2=null;var _b=document.getElementById('breadcrumb');if(_b)_b.classList.remove('visible');document.querySelectorAll('[data-cat]').forEach(function(b){b.classList.remove('active')});document.querySelectorAll('[data-cat="'+cat+'"]').forEach(function(b){b.classList.add('active')});var _dn=document.getElementById('discogsNotice');if(_dn){var _ds=_dn.querySelector('span');if(_ds&&!_ds.dataset.mus)_ds.dataset.mus=_ds.innerHTML;if(_ds)_ds.innerHTML=cat==='videogiochi'?'Le copertine provengono da <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB</a> a scopo illustrativo: edizione e regione della copia in vendita possono differire. Le foto reali sono nella scheda del gioco.':_ds.dataset.mus;_dn.classList.toggle('visible',cat==='musica'||cat==='videogiochi');}var _lb=document.getElementById('libreriaBtn');if(_lb)_lb.style.display=(cat==='musica'||cat==='videogiochi')?'':'none';_lb.href=cat==='videogiochi'?'shop-libreria-giochi.html':'shop-libreria.html';renderGrid();if(scroll&&window.innerWidth>768)document.querySelector('.shop-wrap').scrollIntoView({behavior:'smooth',block:'start'})}

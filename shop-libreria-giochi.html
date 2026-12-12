@@ -495,7 +495,7 @@ body{font-family:var(--soft);background:#bfe7ff;color:var(--deep)}
 <div class="bolle" id="bolle" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="index.html"><img src="logo.png" alt=""><span>Ramacciato <b>Vintage</b></span></a>
+  <a class="brand" href="/"><img src="logo.png" alt=""><span>Ramacciato <b>Vintage</b></span></a>
   <a class="pill pill-back" href="shop.html?cat=videogiochi"><span aria-hidden="true">&larr;</span> Torna allo shop</a>
   <div class="top-r">
     <form class="cerca" id="cercaForm" role="search"><button type="submit" class="lente" aria-label="Vai al gioco cercato">&#x1F50D;</button><input id="cerca" type="search" enterkeyhint="search" placeholder="Cerca gioco, console o editore..." autocomplete="off"><span class="cerca-n" id="cercaN" aria-live="polite"></span></form>
@@ -841,17 +841,20 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')rimetti();})
 /* Caricamento dati (catalogo videogiochi del Gestionale Inventario Condiviso) */
 fetch('catalogo-videogiochi.json').then(function(r){return r.json();}).catch(function(){return[];})
 .then(function(arr){
-  GIOCHI=(Array.isArray(arr)?arr:[]).filter(function(p){return p&&!p.nascosto&&foto(p);});
+  GIOCHI=(Array.isArray(arr)?arr:[]).filter(function(p){return p&&!p.nascosto&&!p.sold&&foto(p);});
   GIOCHI.forEach(adatta);
   render();
+  /* venduti fuori dallo scaffale: appena il Worker li segna venduti spariscono (si vedono nello shop, sezione Venduti) */
+  var rvVendPend=false;
   if(window.rvStockLive)rvStockLive(function(m){
     GIOCHI.forEach(function(p){
       var k=String(p.id),c=m.has(k)?m.get(k):0;
       if(c>0||p.sold)return;
-      p.sold=true;p.copie=0;
+      p.sold=true;p.copie=0;rvVendPend=true;
       document.querySelectorAll('.dorso[data-id="'+CSS.escape(k)+'"]').forEach(function(d){d.classList.add('venduto');var b=d.querySelector('.bollino');if(b)b.textContent='VEND.';});
       if(sch&&sch.dataset.id===k){var pz=sch.querySelector('.prezzo');if(pz)pz.innerHTML='<span class="rv-venduto rv-venduto-l">Venduto</span>';['bCarrello','bCompra'].forEach(function(i){var x=document.getElementById(i);if(x)x.disabled=true;});}
     });
+    if(rvVendPend&&!attivo){rvVendPend=false;GIOCHI=GIOCHI.filter(function(p){return !p.sold;});render();}
   });
   var q=new URLSearchParams(location.search).get('gioco');
   if(q){var el=dorsoScaffale(q);if(el)setTimeout(function(){portaInVista(el,false);el.scrollIntoView({block:'center'});estrai(el);},400);}

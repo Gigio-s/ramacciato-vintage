@@ -367,7 +367,7 @@ body{font-family:Archivo,Arial,sans-serif;color:var(--navy);background:#0d1b2c;m
 <div class="ambiente" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="index.html"><img src="logo.png" alt=""><span>Ramacciato <b>Vintage</b></span></a>
+  <a class="brand" href="/"><img src="logo.png" alt=""><span>Ramacciato <b>Vintage</b></span></a>
   <a class="pill pill-back" href="shop.html"><span aria-hidden="true">&larr;</span> Torna allo shop</a>
   <div class="top-r">
     <form class="cerca" id="cercaForm" role="search"><button type="submit" class="lente" aria-label="Vai al disco cercato">&#x1F50D;</button><input id="cerca" type="search" enterkeyhint="search" placeholder="Cerca artista o titolo..." autocomplete="off"><span class="cerca-n" id="cercaN" aria-live="polite"></span></form>
@@ -781,20 +781,23 @@ Promise.all([fetch('catalogo.json').then(function(r){return r.json();}),fetch('c
 .then(function(res){
   META=res[0]||{};var sub=(META.sottocategorie||{}).musica||[];
   var cd=sub.filter(function(s){return s.id==='cd';})[0];SOTTO=cd&&cd.children?cd.children:[];
-  CD=(Array.isArray(res[1])?res[1]:[]).filter(function(p){return !p.nascosto&&(p.model||foto(p));});
+  CD=(Array.isArray(res[1])?res[1]:[]).filter(function(p){return !p.nascosto&&!p.sold&&(p.model||foto(p));});
   CD.forEach(function(p){adatta(p,META.mappa_gestionale||{},META.sottocategorie||{});});
   VIN=CD.filter(function(p){return /^vinili/.test(p.subcat||'');});
   CD=CD.filter(function(p){return /^cd/.test(p.subcat||'');});
   render();
   /* disponibilita in diretta: se un pezzo viene venduto dal gestionale compare VENDUTO senza ricaricare */
+  /* venduti fuori dal mobile: appena il Worker li segna venduti spariscono (si vedono nello shop, sezione Venduti) */
+  var rvVendPend=false;
   if(window.rvStockLive)rvStockLive(function(m){
     [CD,VIN].forEach(function(L){L.forEach(function(p){
       var k=String(p.id),c=m.has(k)?m.get(k):0;
       if(c>0||p.sold)return;
-      p.sold=true;p.copie=0;
+      p.sold=true;p.copie=0;rvVendPend=true;
       document.querySelectorAll('.dorso[data-id="'+CSS.escape(k)+'"]').forEach(function(d){d.classList.add('venduto');var b=d.querySelector('.bollino');if(b)b.textContent='VEND.';});
       if(sch&&sch.dataset.id===k){var pz=sch.querySelector('.prezzo');if(pz)pz.innerHTML='<span class="rv-venduto rv-venduto-l">Venduto</span>';['bCarrello','bCompra'].forEach(function(i){var x=document.getElementById(i);if(x)x.disabled=true;});}
     });});
+    if(rvVendPend&&!attivo){rvVendPend=false;CD=CD.filter(function(p){return !p.sold;});VIN=VIN.filter(function(p){return !p.sold;});render();}
   });
   var qs=new URLSearchParams(location.search);
   if(qs.get('sala')==='vinili'||qs.get('vinile'))vaiSala('vinili',true);

@@ -242,7 +242,8 @@ def calendario_veneto_html():
 
 ZONE = [
     {"slug": "vintage-usato-vicenza", "zona": "Vicenza", "mercatini": ["vicenza-signori", "vicenza-duomo", "marostica"],
-     "title": "Negozio Vintage a Vicenza: Dischi, Videogiochi e Usato",
+     "title": "Negozio Vintage a Vicenza: Vinili, CD e Videogiochi Retro Usati",
+     "desc": "Negozio vintage di Vicenza, online e ai mercatini: vinili, CD, videogiochi retro e usato selezionato. Garanzia 1 anno, spedizione gratis in Italia sopra 30 euro.",
      "h1": "Negozio vintage a Vicenza",
      "testo": [
          "Cerchi un negozio vintage a Vicenza? Ramacciato Vintage è il negozio di vintage e usato nato a Vicenza: "
@@ -256,6 +257,7 @@ ZONE = [
          "e per lo sgombero completo collaboro con L2 Traslochi."]},
     {"slug": "vintage-usato-padova", "zona": "Padova", "mercatini": ["padova-prato"],
      "title": "Vintage e Usato a Padova: Prato della Valle",
+     "desc": "Vintage e usato a Padova: mi trovi in Prato della Valle la terza domenica del mese. Vinili, CD e videogiochi retro con garanzia 1 anno, ritiro al banco senza spedizione.",
      "h1": "Vintage e usato a Padova",
      "testo": [
          "A Padova mi trovi la terza domenica del mese in Prato della Valle, al mercatino Non ho l'età.",
@@ -264,6 +266,7 @@ ZONE = [
          "Anche a Padova e provincia svolgo servizio di svuotacantine con valutazione gratuita degli oggetti."]},
     {"slug": "vintage-usato-marostica", "zona": "Marostica", "mercatini": ["marostica"],
      "title": "Mercatino Vintage a Marostica: Piazza degli Scacchi",
+     "desc": "Mercatino vintage di Marostica in Piazza degli Scacchi, la prima domenica del mese. Vinili, CD e videogiochi retro: prenota online e ritira al banco senza spese.",
      "h1": "Vintage e usato a Marostica",
      "testo": [
          "La prima domenica del mese il mercatino di Marostica anima Piazza degli Scacchi, sotto il castello. "
@@ -272,7 +275,8 @@ ZONE = [
          "prenotare e ritirare in piazza senza pagare la spedizione.",
          "In tutta la provincia di Vicenza mi occupo anche di svuotacantine, con valutazione gratuita degli oggetti."]},
     {"slug": "vintage-usato-mestre-venezia", "zona": "Mestre e Venezia", "mercatini": ["mestre"],
-     "title": "Vintage e Usato a Mestre e Venezia: Mercatino Corso del Popolo",
+     "title": "Second Hand e Vintage a Mestre e Venezia: Mercatino Corso del Popolo",
+     "desc": "Second hand e vintage a Mestre e Venezia: dischi, CD, videogiochi retro e oggetti d'epoca. Prenota online e ritira al mercatino di Corso del Popolo, o ricevi a casa.",
      "h1": "Vintage e usato a Mestre e Venezia",
      "testo": [
          "Alcuni mesi il secondo sabato mi trovi a Mestre, in Corso del Popolo, al mercatino dell'usato e del vintage. "
@@ -282,6 +286,7 @@ ZONE = [
          "Per Venezia e la terraferma mi occupo anche di svuotacantine e ritiro di oggetti su richiesta."]},
     {"slug": "vintage-usato-veneto", "zona": "Veneto", "mercatini": ["marostica", "vicenza-signori", "padova-prato", "mestre", "vicenza-duomo"],
      "title": "Vintage e Usato in Veneto: Mercatini e Negozio Online",
+     "desc": "Vintage e usato in Veneto: negozio online con base a Vicenza e banco ai mercatini di Vicenza, Padova, Marostica e Mestre. Garanzia 1 anno, spedizione gratis sopra 30 euro.",
      "h1": "Vintage e usato in Veneto",
      "testo": [
          "Ramacciato Vintage è un negozio dell'usato e del collezionismo con base a Vicenza: vendo online in tutta Italia "
@@ -894,7 +899,7 @@ def pagina_categoria(pc, prodotti, sotto_label):
 def pagina_zona(z, vetrina):
     canon = BASE + "/%s.html" % z["slug"]
     title = z["title"] + " | Ramacciato Vintage"
-    desc = (z["testo"][0][:180].rsplit(" ", 1)[0] + "... Negozio online con spedizione e ritiro al mercatino.")
+    desc = z.get("desc") or (z["testo"][0][:180].rsplit(" ", 1)[0] + "... Negozio online con spedizione e ritiro al mercatino.")
     voci = [("Home", BASE + "/"), ("Mercatini", BASE + "/mercatini.html"), (z["zona"], canon)]
     store = dict(NEGOZIO_LD)
     store.update({"@context": "https://schema.org", "description": "Negozio online di vintage, dischi, film e videogiochi usati, "

@@ -935,7 +935,7 @@
 "/^(\\d+) articoli · (.+)$/": "$1 items · $2",
 "/^Condizioni: (.+)$/": "Condition: $1",
 "/^€ ([\\d.,]+)\\+ spedizione$/": "€ $1{0}+ shipping{/0}",
-"/^€ ([\\d.,]+) \\+ spedizione da 4,90 €, gratis in Italia sopra 30 €\\. Oppure ritiro gratuito al mercatino\\. Reso entro 14 giorni$/": "€ $1 {0}+ shipping from €4.90, free in Italy over €30. Or free pickup at the flea market. 14-day returns{/0}",
+"/^€ ([\\d.,]+) \\+ spedizione da 4,90 €, gratis con InPost sopra 30 €\\. Oppure ritiro gratuito al mercatino\\. Reso entro 14 giorni$/": "€ $1 {0}+ shipping from €4.90, free with InPost over €30. Or free pickup at the flea market. 14-day returns{/0}",
 "/^€ ([\\d.,]+) \\+ spedizione, oppure ritiro gratuito al mercatino$/": "€ $1 {0}+ shipping, or free pickup at the flea market{/0}",
 "/^Spedizione \\((.+)\\)$/": "Shipping ({0}$1{/0})",
 "/^Spedizione non disponibile per questo paese \\((.+)\\)$/": "Shipping not available for this country ($1)",

@@ -828,7 +828,7 @@ def pagina_prodotto(p, pc, simili):
     {'<p class="sx-sub">' + e(t) + '</p>' if a else ('<p class="sx-sub">' + e(pf.get("label")) + '</p>' if gioco and pf.get("label") else '')}
     <div class="sx-chips">{''.join('<span>' + e(c) + '</span>' for c in chips)}</div>
     <p class="sx-cond">Condizioni: {e(p.get('condition') or '-')}</p>
-    <p class="sx-price">{'<span class="rv-venduto rv-venduto-l">Venduto</span>' if venduto else '€ ' + prezzo_txt(p)}{'' if venduto else ' <small>+ spedizione da 4,90 €, gratis in Italia sopra 30 €. Oppure ritiro gratuito al mercatino. Reso entro 14 giorni</small>'}</p>
+    <p class="sx-price">{'<span class="rv-venduto rv-venduto-l">Venduto</span>' if venduto else '€ ' + prezzo_txt(p)}{'' if venduto else ' <small>+ spedizione da 4,90 €, gratis con InPost sopra 30 €. Oppure ritiro gratuito al mercatino. Reso entro 14 giorni</small>'}</p>
     {('<p class="sx-difetti" style="margin:-4px 0 16px;padding:10px 14px;border-radius:12px;background:#fff3d6;border:1.5px solid rgba(192,120,0,.45);color:#7a3d00;font-weight:800;line-height:1.4">&#x26A0; ' + e(p['dettagliCondizioni']) + '</p>') if p.get('dettagliCondizioni') else ''}
     <div data-rv-weekend="compatto" hidden></div>
     <div class="sx-azioni">

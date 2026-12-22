@@ -931,7 +931,7 @@
 "/^(\\d+) articoli · (.+)$/": "$1 artículos · $2",
 "/^Condizioni: (.+)$/": "Estado: $1",
 "/^€ ([\\d.,]+)\\+ spedizione$/": "€ $1{0}+ envío{/0}",
-"/^€ ([\\d.,]+) \\+ spedizione da 4,90 €, gratis in Italia sopra 30 €\\. Oppure ritiro gratuito al mercatino\\. Reso entro 14 giorni$/": "€ $1 {0}+ envío desde 4,90 €, gratis en Italia a partir de 30 €. O recogida gratuita en el mercadillo. Devolución en 14 días{/0}",
+"/^€ ([\\d.,]+) \\+ spedizione da 4,90 €, gratis con InPost sopra 30 €\\. Oppure ritiro gratuito al mercatino\\. Reso entro 14 giorni$/": "€ $1 {0}+ envío desde 4,90 €, gratis con InPost a partir de 30 €. O recogida gratuita en el mercadillo. Devolución en 14 días{/0}",
 "/^€ ([\\d.,]+) \\+ spedizione, oppure ritiro gratuito al mercatino$/": "€ $1 {0}+ envío, o recogida gratuita en el mercadillo{/0}",
 "/^Spedizione \\((.+)\\)$/": "Envío ({0}$1{/0})",
 "/^Spedizione non disponibile per questo paese \\((.+)\\)$/": "Envío no disponible para este país ($1)",

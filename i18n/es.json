@@ -223,6 +223,7 @@
 "Sabati": "Sábados",
 "2oSabato del mese": "2{0}º{/0}{1}sábado del mes{/1}",
 "Mercatino Mestre": "Mercadillo de Mestre",
+"Svuotacantine Veneto - Sopralluogo Gratuito | Ramacciato Vintage": "Vaciado de trasteros en el Véneto - Visita gratuita | Ramacciato Vintage",
 "Svuotacantine Veneto - Ritiro Gratuito Oggetti Vintage | Ramacciato Vintage": "Vaciado de trasteros en el Véneto - Recogida gratuita de objetos vintage | Ramacciato Vintage",
 "Svuotacantine professionale in Veneto - Sgombero cantine, garage e depositi a Vicenza, Padova, Verona, Venezia. Valutazione gratuita e ritiro oggetti antichi e vintage.": "Vaciado profesional de trasteros en el Véneto: sótanos, garajes y almacenes en Vicenza, Padova, Verona y Venecia. Valoración gratuita y recogida de objetos antiguos y vintage.",
 "Sgombero cantine, garage e depositi a Vicenza, Padova, Verona e Venezia. Valutazione gratuita e ritiro a domicilio.": "Vaciado de sótanos, garajes y almacenes en Vicenza, Padova, Verona y Venecia. Valoración gratuita y recogida a domicilio.",
@@ -930,6 +931,7 @@
 "/^(\\d+) articoli · (.+)$/": "$1 artículos · $2",
 "/^Condizioni: (.+)$/": "Estado: $1",
 "/^€ ([\\d.,]+)\\+ spedizione$/": "€ $1{0}+ envío{/0}",
+"/^€ ([\\d.,]+) \\+ spedizione da 4,90 €, gratis in Italia sopra 30 €\\. Oppure ritiro gratuito al mercatino\\. Reso entro 14 giorni$/": "€ $1 {0}+ envío desde 4,90 €, gratis en Italia a partir de 30 €. O recogida gratuita en el mercadillo. Devolución en 14 días{/0}",
 "/^€ ([\\d.,]+) \\+ spedizione, oppure ritiro gratuito al mercatino$/": "€ $1 {0}+ envío, o recogida gratuita en el mercadillo{/0}",
 "/^Spedizione \\((.+)\\)$/": "Envío ({0}$1{/0})",
 "/^Spedizione non disponibile per questo paese \\((.+)\\)$/": "Envío no disponible para este país ($1)",
@@ -1123,5 +1125,7 @@
 "Venduti ed esauriti": "Vendidos y agotados",
 "Pezzi unici già partiti: ecco cosa ti sei perso. Nuovi arrivi ogni settimana.": "Piezas únicas ya vendidas: esto es lo que te perdiste. Novedades cada semana.",
 "Mostra i venduti": "Ver los vendidos",
-"Nascondi i venduti": "Ocultar los vendidos"
+"Nascondi i venduti": "Ocultar los vendidos",
+"Merce in arrivo": "Mercancía en camino",
+"Stiamo preparando i prossimi pezzi di questa categoria. Torna a trovarci presto.": "Estamos preparando las próximas piezas de esta categoría. Vuelve pronto."
 }

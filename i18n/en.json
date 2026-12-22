@@ -221,6 +221,7 @@
 "Sabati": "Saturdays",
 "2oSabato del mese": "2{0}nd{/0}{1}Saturday of the month{/1}",
 "Mercatino Mestre": "Mestre Market",
+"Svuotacantine Veneto - Sopralluogo Gratuito | Ramacciato Vintage": "Cellar Clearance in Veneto - Free Visit | Ramacciato Vintage",
 "Svuotacantine Veneto - Ritiro Gratuito Oggetti Vintage | Ramacciato Vintage": "Cellar Clearance in Veneto - Free Collection of Vintage Items | Ramacciato Vintage",
 "Svuotacantine professionale in Veneto - Sgombero cantine, garage e depositi a Vicenza, Padova, Verona, Venezia. Valutazione gratuita e ritiro oggetti antichi e vintage.": "Professional house clearance in Veneto - Cellar, garage and storage clearance in Vicenza, Padova, Verona, Venice. Free valuation and collection of antique and vintage items.",
 "Sgombero cantine, garage e depositi a Vicenza, Padova, Verona e Venezia. Valutazione gratuita e ritiro a domicilio.": "Cellar, garage and storage clearance in Vicenza, Padova, Verona and Venice. Free valuation and home collection.",
@@ -934,6 +935,7 @@
 "/^(\\d+) articoli · (.+)$/": "$1 items · $2",
 "/^Condizioni: (.+)$/": "Condition: $1",
 "/^€ ([\\d.,]+)\\+ spedizione$/": "€ $1{0}+ shipping{/0}",
+"/^€ ([\\d.,]+) \\+ spedizione da 4,90 €, gratis in Italia sopra 30 €\\. Oppure ritiro gratuito al mercatino\\. Reso entro 14 giorni$/": "€ $1 {0}+ shipping from €4.90, free in Italy over €30. Or free pickup at the flea market. 14-day returns{/0}",
 "/^€ ([\\d.,]+) \\+ spedizione, oppure ritiro gratuito al mercatino$/": "€ $1 {0}+ shipping, or free pickup at the flea market{/0}",
 "/^Spedizione \\((.+)\\)$/": "Shipping ({0}$1{/0})",
 "/^Spedizione non disponibile per questo paese \\((.+)\\)$/": "Shipping not available for this country ($1)",
@@ -1133,5 +1135,7 @@
 "Venduti ed esauriti": "Sold and out of stock",
 "Pezzi unici già partiti: ecco cosa ti sei perso. Nuovi arrivi ogni settimana.": "One-off pieces already gone: here's what you missed. New arrivals every week.",
 "Mostra i venduti": "Show sold items",
-"Nascondi i venduti": "Hide sold items"
+"Nascondi i venduti": "Hide sold items",
+"Merce in arrivo": "New stock on the way",
+"Stiamo preparando i prossimi pezzi di questa categoria. Torna a trovarci presto.": "We're getting the next pieces for this category ready. Check back soon."
 }

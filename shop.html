@@ -957,6 +957,8 @@ function renderGrid(){
   var _lbr=document.getElementById('libreriaBtn');if(_lbr){var _gl=activeCat==='videogiochi';_lbr.style.display=(activeCat==='musica'||_gl)?'':'none';_lbr.href=_gl?'shop-libreria-giochi.html':'shop-libreria.html';_lbr.textContent=(_gl?'\uD83C\uDFAE':'\uD83D\uDCBF')+' Vista libreria';}if(window.rvMobSync)rvMobSync();
   document.body.classList.toggle('rv-cat-moda',activeCat==='moda');
   if(activeCat==='moda'&&!searchQuery){renderModa(getFiltered());return;}
+  /* Categoria (o sottocategoria) senza pezzi in vendita: avviso automatico, sparisce da solo al primo pezzo pubblicato */
+  if(activeCat!=='all'&&!searchQuery&&!getFiltered().length){document.getElementById('gridCount').textContent='';document.getElementById('productGrid').innerHTML='<div class="empty-state rv-in-arrivo"><p style="font-size:44px;margin-bottom:14px">&#x1F4E6;</p><p style="font-size:20px;font-weight:800;letter-spacing:-.02em">'+(window.rvT||String)('Merce in arrivo')+'</p><p style="font-size:14px;margin-top:8px">'+(window.rvT||String)('Stiamo preparando i prossimi pezzi di questa categoria. Torna a trovarci presto.')+'</p></div>';return;}
   if(activeCat!=='all'&&!activeSubcat&&!searchQuery&&SUBCATS_DATA[activeCat]){renderSubcatTiles(activeCat);return;}
   if(activeCat!=='all'&&activeSubcat&&!activeSubcat2&&!searchQuery){var _psc=(SUBCATS_DATA[activeCat]||[]).filter(function(s){return s.id===activeSubcat;})[0];if(_psc&&_psc.children&&_psc.children.filter(function(c){return PRODUCTS.some(function(p){return p.cat===activeCat&&p.subcat===c.id;});}).length>1){renderSubcatChildren(_psc,activeCat);return;}}
   var list=getFiltered(),grid=document.getElementById('productGrid');

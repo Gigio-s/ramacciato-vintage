@@ -187,7 +187,7 @@
 
     p.querySelector('#rv-min').addEventListener('click', closePanel);
     p.querySelector('#rv-cls').addEventListener('click', closePanel);
-    p.querySelector('#rv-chk').addEventListener('click', function(){ window.location.href='checkout.html'; });
+    p.querySelector('#rv-chk').addEventListener('click', function(){ window.location.href='/checkout.html'; });
 
     /* hint: show "clicca" after 5s if cart has items */
     var hintBtn = p.querySelector('#rv-hint');

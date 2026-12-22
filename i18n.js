@@ -372,6 +372,10 @@
       b.addEventListener('click', function () { if (l !== lang) setLang(l); });
       wrap.appendChild(b);
     });
+    /* Telefono: in fondo alla pagina, non sopra "Aggiungi al carrello" */
+    var st = document.createElement('style');
+    st.textContent = '@media(max-width:768px){#rv-lang{position:static!important;width:max-content;margin:0 auto 20px}}';
+    document.head.appendChild(st);
     document.body.appendChild(wrap);
   }
   function paintSelector() {

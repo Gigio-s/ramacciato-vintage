@@ -139,21 +139,21 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);background:l
     <div class="legal-header">
       <p class="legal-kicker">Documenti legali</p>
       <h1>Cookie<br>Policy</h1>
-      <p class="legal-date">Ultima revisione: ottobre 2026</p>
+      <p class="legal-date">Ultima revisione: dicembre 2026</p>
     </div>
 
     <div class="legal-body">
       <div class="legal-wrap">
 
         <div class="info-box">
-          <p><strong>In breve:</strong> questo sito usa solo strumenti tecnici, necessari per farlo funzionare (carrello, codice sconto, pagamento). Non usiamo cookie di profilazione, statistiche o pubblicità: per questo non ti chiediamo il consenso con un banner.</p>
+          <p><strong>In breve:</strong> gli strumenti tecnici (carrello, codice sconto, pagamento) sono sempre attivi. I cookie statistici di Google Analytics e Microsoft Clarity partono solo se dici di sì. Non usiamo cookie pubblicitari.</p>
         </div>
 
         <h2>1. Cosa sono i cookie e le tecnologie simili</h2>
         <p>I cookie sono piccoli file di testo che un sito salva nel browser dell'utente. Funzionano in modo simile anche altre tecnologie, come la memoria locale del browser (<em>localStorage</em> e <em>sessionStorage</em>), che il sito usa per ricordare informazioni tra una pagina e l'altra. In questa informativa le trattiamo tutte allo stesso modo.</p>
 
         <h2>2. Strumenti utilizzati da questo sito</h2>
-        <p>Il sito utilizza esclusivamente strumenti <strong>tecnici</strong>, necessari a fornire il servizio richiesto dall'utente. Ai sensi dell'art. 122 del Codice Privacy e delle Linee guida del Garante del 10 giugno 2021, per questi strumenti non è richiesto il consenso.</p>
+        <p>Gli strumenti <strong>tecnici</strong> servono a fornire il servizio richiesto dall'utente: ai sensi dell'art. 122 del Codice Privacy e delle Linee guida del Garante del 10 giugno 2021 non richiedono il consenso. Quelli <strong>statistici</strong> si attivano solo dopo il tuo consenso.</p>
 
         <table class="cookie-table">
           <thead>
@@ -207,6 +207,24 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);background:l
               <td>Solo nella pagina di checkout, quando si sceglie di pagare: sicurezza e funzionamento del pagamento.</td>
               <td>Secondo la policy di PayPal</td>
             </tr>
+            <tr>
+              <td><strong>rv_cookie</strong><br>Ramacciato Vintage (memoria del browser)</td>
+              <td><span class="badge badge-tech">Tecnico</span></td>
+              <td>Ricorda la tua scelta sui cookie statistici.</td>
+              <td>6 mesi</td>
+            </tr>
+            <tr>
+              <td><strong>_ga, _ga_*</strong><br>Google Analytics 4 (Google Ireland Ltd)</td>
+              <td><span class="badge badge-analytics">Statistico</span></td>
+              <td>Quante visite riceve il sito, da dove arrivano e quali pagine vengono viste. Solo con il consenso.</td>
+              <td>Fino a 2 anni</td>
+            </tr>
+            <tr>
+              <td><strong>_clck, _clsk</strong><br>Microsoft Clarity (Microsoft Ireland Operations Ltd)</td>
+              <td><span class="badge badge-analytics">Statistico</span></td>
+              <td>Come vengono usate le pagine: clic, scorrimento, registrazione anonima della visita. Solo con il consenso, mai nelle pagine di checkout e conferma.</td>
+              <td>Fino a 1 anno</td>
+            </tr>
           </tbody>
         </table>
 
@@ -216,6 +234,8 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);background:l
           <li><strong>GitHub Pages</strong> (GitHub Inc.): hosting del sito. <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Privacy Policy GitHub</a></li>
           <li><strong>Cloudflare</strong> (Cloudflare Inc.): verifica disponibilità dei prodotti, codici sconto e gestione degli ordini. <a href="https://www.cloudflare.com/it-it/privacypolicy/" target="_blank" rel="noopener">Privacy Policy Cloudflare</a></li>
           <li><strong>Fonti delle notizie</strong>: le immagini della rubrica "Fisico vs Digitale" sono caricate direttamente dai siti delle testate citate in ciascuna notizia.</li>
+          <li><strong>Google Analytics</strong> (Google Ireland Ltd): solo con il consenso. <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">Privacy Policy Google</a></li>
+          <li><strong>Microsoft Clarity</strong> (Microsoft Ireland Operations Ltd): solo con il consenso. <a href="https://privacy.microsoft.com/it-it/privacystatement" target="_blank" rel="noopener">Privacy Policy Microsoft</a></li>
           <li><strong>PayPal</strong>: solo nella pagina di checkout. <a href="https://www.paypal.com/it/webapps/mpp/ua/privacy-full" target="_blank" rel="noopener">Privacy Policy PayPal</a></li>
         </ul>
 
@@ -223,13 +243,15 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);background:l
         <p>Il sito contiene semplici collegamenti ai nostri profili Instagram, TikTok, Facebook e YouTube. Non sono presenti pulsanti o contenuti incorporati di queste piattaforme: nessun dato viene inviato ai social finché non clicchi un link. Una volta sul social, si applica l'informativa della piattaforma.</p>
 
         <h2>5. Come gestire questi strumenti</h2>
+        <p>Puoi cambiare idea sui cookie statistici in ogni momento:</p>
+        <p id="cookie-preferenze"></p>
         <p>Puoi cancellare o bloccare cookie e memoria del sito in qualsiasi momento dalle impostazioni del tuo browser. Tieni presente che, cancellandoli, il carrello e il codice sconto salvati andranno persi, e bloccandoli alcune funzioni (carrello, checkout) potrebbero non funzionare.</p>
 
         <h2>6. Trasferimento dati extra-UE</h2>
-        <p>Alcuni dei fornitori indicati (GitHub, Cloudflare) hanno sede negli Stati Uniti. Il trasferimento avviene sulla base dell'EU-US Data Privacy Framework o delle Clausole Contrattuali Standard approvate dalla Commissione Europea.</p>
+        <p>Alcuni dei fornitori indicati (GitHub, Cloudflare, Google, Microsoft) hanno sede negli Stati Uniti o vi trasferiscono dati. Il trasferimento avviene sulla base dell'EU-US Data Privacy Framework o delle Clausole Contrattuali Standard approvate dalla Commissione Europea.</p>
 
         <h2>7. Aggiornamenti</h2>
-        <p>Se in futuro il sito introdurrà strumenti di statistica o di marketing che richiedono il consenso, questa informativa verrà aggiornata e il consenso ti verrà chiesto prima di attivarli.</p>
+        <p>Se cambieranno gli strumenti usati dal sito, questa informativa verrà aggiornata e, dove serve, il consenso ti verrà chiesto di nuovo.</p>
         <p>Per qualsiasi domanda: <a href="mailto:ramacciatoluca@gmail.com">ramacciatoluca@gmail.com</a></p>
 
       </div>

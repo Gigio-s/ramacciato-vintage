@@ -439,3 +439,11 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* Avviso cookie e statistiche: un solo file per tutte le pagine (consenso.js) */
+(function () {
+  var me = document.currentScript, s = document.createElement('script');
+  s.src = (me && me.src ? me.src.replace(/[^\/]*$/, '') : '/') + 'consenso.js?v=1';
+  s.async = true;
+  document.head.appendChild(s);
+})();

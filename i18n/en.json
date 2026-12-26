@@ -1159,5 +1159,13 @@
 "Se acconsenti, il sito usa Google Analytics 4 (Google Ireland Ltd) e Microsoft Clarity (Microsoft Ireland Operations Ltd) per capire quante visite riceve e come vengono usate le pagine. Senza consenso non partono. Non usiamo strumenti di pubblicità (come Meta Pixel).": "If you consent, the site uses Google Analytics 4 (Google Ireland Ltd) and Microsoft Clarity (Microsoft Ireland Operations Ltd) to understand how many visits it gets and how pages are used. Without consent they do not start. We don't use advertising tools (such as Meta Pixel).",
 "Alcuni fornitori (GitHub, Cloudflare, Google, Microsoft) operano negli USA. Il trasferimento avviene sulla base delle Clausole Contrattuali Standard approvate dalla Commissione Europea o del quadro EU-US Data Privacy Framework.": "Some providers (GitHub, Cloudflare, Google, Microsoft) operate in the USA. Transfers are based on the Standard Contractual Clauses approved by the European Commission or on the EU-US Data Privacy Framework.",
 "Dati statistici: 2 mesi per i dati legati ai singoli visitatori in Google Analytics, fino a 13 mesi in Microsoft Clarity.": "{0}Analytics data:{/0} 2 months for data linked to individual visitors in Google Analytics, up to 13 months in Microsoft Clarity.",
-"Per informazioni dettagliate sui cookie utilizzati, consulta la Cookie Policy. Cookie e memoria del sito possono essere cancellati in qualsiasi momento dalle impostazioni del browser. Per cambiare la scelta sui cookie statistici usa \"Preferenze cookie\" in fondo alla pagina.": "For detailed information on the cookies used, see the {0}Cookie Policy{/0}. Cookies and site storage can be deleted at any time from the browser settings. To change your choice on analytics cookies use \"Cookie preferences\" at the bottom of the page."
+"Per informazioni dettagliate sui cookie utilizzati, consulta la Cookie Policy. Cookie e memoria del sito possono essere cancellati in qualsiasi momento dalle impostazioni del browser. Per cambiare la scelta sui cookie statistici usa \"Preferenze cookie\" in fondo alla pagina.": "For detailed information on the cookies used, see the {0}Cookie Policy{/0}. Cookies and site storage can be deleted at any time from the browser settings. To change your choice on analytics cookies use \"Cookie preferences\" at the bottom of the page.",
+"Abbiamo apertoun archivio storico.": "We have opened{0/}a historical archive.",
+"Si chiama Il Custode. Ci trovi libri, film, documenti e oggetti, con la loro storia. Si consulta online.": "It is called Il Custode. You will find books, films, documents and objects, each with its story. You can browse it online.",
+"Visita Il Custode": "Visit Il Custode",
+"Libri e tesi": "Books and theses",
+"Film dal 1902 al 1955": "Films from 1902 to 1955",
+"Documenti e cartoline": "Documents and postcards",
+"Oggetti storici": "Historical objects",
+"Il Custode, archivio storico": "Il Custode, historical archive"
 }

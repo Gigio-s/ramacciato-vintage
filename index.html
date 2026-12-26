@@ -804,6 +804,18 @@ body.vinyl-mode #collezioni .roulette-right{height:100%!important;margin-top:0!i
 .seo-hub{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:6px 0 22px;padding-top:18px;border-top:1px solid var(--line,rgba(11,37,69,.12));font-size:13px}.seo-hub div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}.seo-hub b{width:100%;font-size:9.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink,#0b2545)}.seo-hub a{color:var(--ink,#0b2545);text-decoration:none;opacity:.85}.seo-hub a:hover{opacity:1;text-decoration:underline}@media(max-width:760px){.seo-hub{grid-template-columns:1fr}}
 
 /* ===== SOCIAL ===== */
+/* ── IL CUSTODE (progetto collegato) ── */
+#custode .cust-card{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:40px 44px;border-radius:24px;background:#e9ebe5;color:#1b1d1f;box-shadow:0 18px 44px rgba(11,37,69,.14);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+#custode .cust-card:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(11,37,69,.2)}
+#custode .cust-h{margin:0 0 14px;font-size:clamp(28px,3.4vw,44px);line-height:1;letter-spacing:-.045em;font-weight:900}
+#custode .cust-p{margin:0;max-width:520px;font-size:14.5px;line-height:1.72;color:#1b1d1f}
+#custode .cust-go{display:inline-flex;align-items:center;min-height:44px;margin-top:22px;padding:0 22px;border-radius:999px;background:#6e2a2f;color:#fff;font-size:12px;font-weight:800}
+#custode .cust-list{list-style:none;margin:0;padding:0}
+#custode .cust-list li{padding:13px 0;border-top:1px solid #1b1d1f;font-size:15px;font-weight:700}
+#custode .cust-list li:last-child{border-bottom:1px solid #1b1d1f}
+@media(max-width:768px){
+  #custode .cust-card{grid-template-columns:1fr;gap:26px;padding:28px 22px}
+}
 #social{border-top:1px solid var(--line)}
 .soc-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
 .soc-sub{margin:0;max-width:420px;font-size:14.5px;line-height:1.72;color:rgba(11,37,69,.85)}
@@ -1310,6 +1322,25 @@ section{padding:44px 0}
   </div>
 </section>
 
+<!-- ── IL CUSTODE ─────────────────────────────────────── -->
+<section id="custode">
+  <div class="wrap">
+    <a class="cust-card reveal" href="https://archivioilcustode.it/?utm_source=ramacciatovintage&amp;utm_medium=referral&amp;utm_campaign=home" target="_blank" rel="noopener">
+      <div>
+        <h2 class="cust-h">Abbiamo aperto<br>un archivio storico.</h2>
+        <p class="cust-p">Si chiama Il Custode. Ci trovi libri, film, documenti e oggetti, con la loro storia. Si consulta online.</p>
+        <span class="cust-go">Visita Il Custode</span>
+      </div>
+      <ul class="cust-list">
+        <li>Libri e tesi</li>
+        <li>Film dal 1902 al 1955</li>
+        <li>Documenti e cartoline</li>
+        <li>Oggetti storici</li>
+      </ul>
+    </a>
+  </div>
+</section>
+
 <!-- ── COME ACQUISTARE ────────────────────────────────── -->
 <section id="acquista">
   <div class="wrap manifesto-grid">
@@ -1365,6 +1396,7 @@ section{padding:44px 0}
           <li><a href="mercatini.html">Mercatini</a></li>
           <li><a href="#collezioni">Categorie</a></li>
           <li><a href="#acquista">Come acquistare</a></li><li><a href="faq.html">FAQ e spedizioni</a></li>
+          <li><a href="https://archivioilcustode.it/?utm_source=ramacciatovintage&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">Il Custode, archivio storico</a></li>
         </ul>
       </div>
       <div>

@@ -151,14 +151,15 @@ def e_cover_illustrativa(src):
 # n = settimana del mese (1..4), wd = giorno (5 sabato, 6 domenica)
 MERCATINI = [
     {"id": "marostica", "nome": "Mercatino di Marostica", "luogo": "Piazza degli Scacchi", "citta": "Marostica",
-     "prov": "VI", "cap": "36063", "lat": 45.7519, "lng": 11.6596, "n": 1, "wd": 6, "quando": "1ª domenica del mese"},
+     "prov": "VI", "cap": "36063", "lat": 45.7519, "lng": 11.6596, "n": 1, "wd": 6, "quando": "1ª domenica del mese",
+     "salta": ["2027-01-03"]},
     {"id": "vicenza-signori", "nome": "Non ho l'età - Vicenza", "luogo": "Piazza dei Signori", "citta": "Vicenza",
      "prov": "VI", "cap": "36100", "lat": 45.5475, "lng": 11.5467, "n": 2, "wd": 6, "quando": "2ª domenica del mese"},
     {"id": "padova-prato", "nome": "Non ho l'età - Padova", "luogo": "Prato della Valle", "citta": "Padova",
      "prov": "PD", "cap": "35123", "lat": 45.3984, "lng": 11.8763, "n": 3, "wd": 6, "quando": "3ª domenica del mese"},
     {"id": "mestre", "nome": "Mercatino di Mestre", "luogo": "Corso del Popolo", "citta": "Mestre (Venezia)",
      "prov": "VE", "cap": "30172", "lat": 45.4903, "lng": 12.2446, "n": 2, "wd": 5, "quando": "2° sabato del mese",
-     "alterna": True},
+     "alterna": True, "salta": ["2027-01-09"]},
     {"id": "vicenza-duomo", "nome": "Sabato Vintage - Vicenza", "luogo": "Piazza Duomo", "citta": "Vicenza",
      "prov": "VI", "cap": "36100", "lat": 45.5460, "lng": 11.5440, "n": 2, "wd": 5, "quando": "2° sabato del mese",
      "alterna": True},
@@ -168,7 +169,7 @@ MERCATINI = [
 # Fonte: agendaonline.it (mercatini Veneto e Verona), ottobre 2026. Date teoriche: verificare con gli organizzatori.
 # n = settimana del mese (-1 = ultima), wd = 5 sabato / 6 domenica, no = mesi in cui non si tiene
 ALTRI_MERCATINI = [
-    {"prov": "VI", "citta": "Marostica", "nome": "Mercatino dell'antiquariato", "luogo": "Piazza Castello e portici", "n": 1, "wd": 6, "rv": "marostica"},
+    {"prov": "VI", "citta": "Marostica", "nome": "Mercatino dell'antiquariato", "luogo": "Piazza Castello e portici", "n": 1, "wd": 6, "rv": "marostica", "salta": ["2027-01-03"]},
     {"prov": "VI", "citta": "Vicenza", "nome": "Antiquariato, collezionismo e vintage", "luogo": "Centro storico", "n": 2, "wd": 6, "no": [7, 8], "rv": "vicenza-signori"},
     {"prov": "VI", "citta": "Bassano del Grappa", "nome": "Antiquariato, collezionismo e vintage", "luogo": "Piazza Terraglio", "n": 3, "wd": 6},
     {"prov": "PD", "citta": "Piazzola sul Brenta", "nome": "Mercatino dell'antiquariato e modernariato", "luogo": "Piazza Camerini", "n": -1, "wd": 6},
@@ -180,7 +181,7 @@ ALTRI_MERCATINI = [
     {"prov": "TV", "citta": "Montebelluna", "nome": "Mercatino dell'antiquariato", "luogo": "Piazza D'Annunzio", "n": 3, "wd": 6, "no": [12]},
     {"prov": "TV", "citta": "Portobuffolè", "nome": "Mercatino dell'antiquariato", "luogo": "Centro storico", "n": 2, "wd": 6},
     {"prov": "TV", "citta": "Monastier di Treviso", "nome": "Mercatino dell'antiquariato", "luogo": "Centro", "n": 1, "wd": 6, "no": [1, 7, 8, 12]},
-    {"prov": "VE", "citta": "Mestre (Venezia)", "nome": "Mercatino di Mestre", "luogo": "Corso del Popolo", "n": 2, "wd": 5, "rv": "mestre"},
+    {"prov": "VE", "citta": "Mestre (Venezia)", "nome": "Mercatino di Mestre", "luogo": "Corso del Popolo", "n": 2, "wd": 5, "rv": "mestre", "salta": ["2027-01-09"]},
     {"prov": "VE", "citta": "Noale", "nome": "Mercatino dell'antiquariato", "luogo": "Piazza Castello", "n": 2, "wd": 6, "no": [4, 6]},
     {"prov": "VE", "citta": "Portogruaro", "nome": "Mercatino dell'antiquariato", "luogo": "Centro storico", "n": 2, "wd": 6, "no": [7, 8]},
     {"prov": "VE", "citta": "Mirano", "nome": "Oggetti dei nonni", "luogo": "Piazza Martiri", "n": 3, "wd": 6, "no": [7, 8]},
@@ -217,14 +218,16 @@ def calendario_veneto_html():
             continue
         carte = []
         for m in lista:
-            date = ", ".join(data_it(d) for d in prossime_date(m, 2))
+            date = ", ".join(data_it(d) for d in prossime_date({k: v for k, v in m.items() if k != "salta"}, 2))
             maps = "https://www.google.com/maps/search/?api=1&query=%s" % urllib.parse.quote("%s, %s" % (m["luogo"], m["citta"].split(" (")[0]))
-            rv = ('<span class="cv-rv">C\'è anche Ramacciato Vintage</span>' if m.get("rv") else "")
+            saltate = [data_it(dt.date.fromisoformat(x)) for x in m.get("salta", []) if dt.date.fromisoformat(x) >= OGGI]
+            esclusi = (" (non " + ", ".join(saltate) + ")") if saltate else ""
+            rv = (f'<span class="cv-rv">C\'è anche Ramacciato Vintage{esclusi}</span>' if m.get("rv") else "")
             carte.append(f'<li class="cv-item{" cv-mio" if m.get("rv") else ""}"><b>{e(m["citta"])}</b><span class="cv-nome">{e(m["nome"])}</span>'
                          f'<span class="cv-luogo">&#x1F4CD; {e(m["luogo"])}</span><span class="cv-regola">{e(regola_txt(m))}</span>'
                          f'<span class="cv-date">Prossime date: {e(date)}</span>{rv}<a href="{maps}" target="_blank" rel="noopener">Apri in Maps</a></li>')
         righe.append(f'<h3 class="cv-prov">Provincia di {e(nome_p)}</h3><ul class="cv-lista">{"".join(carte)}</ul>')
-    dati = json.dumps([{k: m.get(k) for k in ("citta", "nome", "luogo", "n", "wd", "no", "rv")} for m in ALTRI_MERCATINI], ensure_ascii=False).replace("</", "<\\/")
+    dati = json.dumps([{k: m.get(k) for k in ("citta", "nome", "luogo", "n", "wd", "no", "rv", "salta")} for m in ALTRI_MERCATINI], ensure_ascii=False).replace("</", "<\\/")
     return ("<!-- CAL-VENETO:START (generato da scripts/genera_seo.py, non modificare a mano) -->\n"
             '<section id="calendario-veneto" class="cv"><div class="wrap">'
             '<p class="sec-label">Calendario antiquariato e vintage</p>'
@@ -382,7 +385,8 @@ def prossime_date(m, quante=3):
     out, a, me = [], OGGI.year, OGGI.month
     while len(out) < quante:
         d = nth_weekday(a, me, m["n"], m["wd"])
-        if d >= OGGI and me not in m.get("no", []):
+        # "salta": date in cui Luca non c'e' (deciso da lui), formato AAAA-MM-GG
+        if d >= OGGI and me not in m.get("no", []) and d.isoformat() not in m.get("salta", []):
             out.append(d)
         me += 1
         if me > 12:

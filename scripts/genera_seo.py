@@ -160,9 +160,6 @@ MERCATINI = [
     {"id": "mestre", "nome": "Mercatino di Mestre", "luogo": "Corso del Popolo", "citta": "Mestre (Venezia)",
      "prov": "VE", "cap": "30172", "lat": 45.4903, "lng": 12.2446, "n": 2, "wd": 5, "quando": "2° sabato del mese",
      "alterna": True, "salta": ["2027-01-09"]},
-    {"id": "vicenza-duomo", "nome": "Sabato Vintage - Vicenza", "luogo": "Piazza Duomo", "citta": "Vicenza",
-     "prov": "VI", "cap": "36100", "lat": 45.5460, "lng": 11.5440, "n": 2, "wd": 5, "quando": "2° sabato del mese",
-     "alterna": True, "salta": ["2027-01-09"]},
 ]
 
 # Altri mercatini ricorrenti del Veneto (calendario pubblico nella pagina Mercatini).
@@ -244,7 +241,7 @@ def calendario_veneto_html():
 
 
 ZONE = [
-    {"slug": "vintage-usato-vicenza", "zona": "Vicenza", "mercatini": ["vicenza-signori", "vicenza-duomo", "marostica"],
+    {"slug": "vintage-usato-vicenza", "zona": "Vicenza", "mercatini": ["vicenza-signori", "marostica"],
      "title": "Negozio Vintage a Vicenza: Vinili, CD e Videogiochi Retro Usati",
      "desc": "Negozio vintage di Vicenza, online e ai mercatini: vinili, CD, videogiochi retro e usato selezionato. Garanzia 1 anno, spedizione gratis in Italia sopra 30 euro.",
      "h1": "Negozio vintage a Vicenza",
@@ -252,8 +249,7 @@ ZONE = [
          "Cerchi un negozio vintage a Vicenza? Ramacciato Vintage è il negozio di vintage e usato nato a Vicenza: "
          "non ho una vetrina fissa, il negozio è online e dal vivo lo trovi ai mercatini del centro e della provincia.",
          "Ramacciato Vintage nasce a Vicenza. Qui trovi il mio banco nei mercatini del centro: "
-         "la seconda domenica del mese in Piazza dei Signori con Non ho l'età e, alcuni mesi, "
-         "il secondo sabato in Piazza Duomo con il Sabato Vintage.",
+         "la seconda domenica del mese in Piazza dei Signori con Non ho l'età.",
          "Porto CD, vinili, DVD, videogiochi retro e oggetti vintage recuperati nelle cantine della provincia. "
          "Tutto quello che vedi nel negozio online lo puoi prenotare e ritirare di persona al mercatino, senza spese di spedizione.",
          "A Vicenza e provincia mi occupo anche di svuotacantine: valuto gli oggetti, ritiro quelli che hanno valore "
@@ -283,11 +279,11 @@ ZONE = [
      "h1": "Vintage e usato a Mestre e Venezia",
      "testo": [
          "Alcuni mesi il secondo sabato mi trovi a Mestre, in Corso del Popolo, al mercatino dell'usato e del vintage. "
-         "Negli altri mesi, lo stesso sabato, sono a Vicenza: controlla la pagina Mercatini prima di partire.",
+         "Non ci sono tutti i mesi: controlla la pagina Mercatini prima di partire.",
          "Porto dischi, CD, DVD, videogiochi e oggetti vintage. Prenota online quello che ti interessa e ritiralo "
          "al banco senza spese di spedizione.",
          "Per Venezia e la terraferma mi occupo anche di svuotacantine e ritiro di oggetti su richiesta."]},
-    {"slug": "vintage-usato-veneto", "zona": "Veneto", "mercatini": ["marostica", "vicenza-signori", "padova-prato", "mestre", "vicenza-duomo"],
+    {"slug": "vintage-usato-veneto", "zona": "Veneto", "mercatini": ["marostica", "vicenza-signori", "padova-prato", "mestre"],
      "title": "Vintage e Usato in Veneto: Mercatini e Negozio Online",
      "desc": "Vintage e usato in Veneto: negozio online con base a Vicenza e banco ai mercatini di Vicenza, Padova, Marostica e Mestre. Garanzia 1 anno, spedizione gratis sopra 30 euro.",
      "h1": "Vintage e usato in Veneto",
@@ -668,7 +664,7 @@ def mercatini_box(ids, titolo_box="Dove trovarmi di persona"):
     righe = []
     for m in [x for x in MERCATINI if x["id"] in ids]:
         date = ", ".join(data_it(d) for d in prossime_date(m, 2))
-        nota = ' <em>(alcuni mesi sono a Vicenza, altri a Mestre)</em>' if m.get("alterna") else ""
+        nota = ' <em>(non tutti i mesi)</em>' if m.get("alterna") else ""
         maps = "https://www.google.com/maps/search/?api=1&query=%s" % urllib.parse.quote("%s, %s" % (m["luogo"], m["citta"]))
         righe.append(f'<li><b>{e(m["nome"])}</b><span>{e(m["luogo"])}, {e(m["citta"])} ({m["prov"]}) - {e(m["quando"])}{nota}</span>'
                      f'<span class="sx-date">Prossime date: {e(date)}</span><a href="{maps}" target="_blank" rel="noopener">Apri in Maps</a></li>')

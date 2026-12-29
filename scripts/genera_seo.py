@@ -162,7 +162,7 @@ MERCATINI = [
      "alterna": True, "salta": ["2027-01-09"]},
     {"id": "vicenza-duomo", "nome": "Sabato Vintage - Vicenza", "luogo": "Piazza Duomo", "citta": "Vicenza",
      "prov": "VI", "cap": "36100", "lat": 45.5460, "lng": 11.5440, "n": 2, "wd": 5, "quando": "2° sabato del mese",
-     "alterna": True},
+     "alterna": True, "salta": ["2027-01-09"]},
 ]
 
 # Altri mercatini ricorrenti del Veneto (calendario pubblico nella pagina Mercatini).

@@ -1509,14 +1509,14 @@ setInterval(async function(){if(!window.RV_MARKET_STOCK_ENABLED||typeof PRODUCTS
 <script>
 /* MODA: storia del brand + prenotazione prova al mercatino (mail, solo fascia mattina/pomeriggio) */
 var RV_MERCATINI=[ /* stesse date ricorrenti della pagina mercatini.html */
-  {nome:"Mercatino di Marostica",luogo:"Piazza degli Scacchi, Marostica (VI)",giorno:0,n:1},
+  {nome:"Mercatino di Marostica",luogo:"Piazza degli Scacchi, Marostica (VI)",giorno:0,n:1,salta:["2027-1-3"]},
   {nome:"Non ho l'età - Vicenza",luogo:"Piazza dei Signori, Vicenza",giorno:0,n:2},
   {nome:"Non ho l'età - Padova",luogo:"Prato della Valle, Padova",giorno:0,n:3},
-  {nome:"Mercatino di Mestre",luogo:"Corso del Popolo, Mestre (VE)",giorno:6,n:2},
-  {nome:"Sabato Vintage - Vicenza",luogo:"Piazza Duomo, Vicenza",giorno:6,n:2}];
+  {nome:"Mercatino di Mestre",luogo:"Corso del Popolo, Mestre (VE)",giorno:6,n:2,salta:["2027-1-9"]},
+  {nome:"Sabato Vintage - Vicenza",luogo:"Piazza Duomo, Vicenza",giorno:6,n:2,salta:["2027-1-9"]}];
 function rvProssimiMercatini(giorni){var out=[],oggi=new Date();oggi.setHours(0,0,0,0);var fine=new Date(oggi);fine.setDate(fine.getDate()+giorni);
   for(var m=0;m<3;m++){var y=oggi.getFullYear(),mo=oggi.getMonth()+m;RV_MERCATINI.forEach(function(k){var d=new Date(y,mo,1);while(d.getDay()!==k.giorno)d.setDate(d.getDate()+1);d.setDate(d.getDate()+7*(k.n-1));
-    if(d>oggi&&d<=fine)out.push({d:d,k:k});});}
+    if((k.salta||[]).indexOf(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())>=0)return;if(d>oggi&&d<=fine)out.push({d:d,k:k});});}
   out.sort(function(a,b){return a.d-b.d;});return out;}
 function rvDataIt(d){var g=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],m=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];return g[d.getDay()]+' '+d.getDate()+' '+m[d.getMonth()];}
 function rvDataLoc(d){var l=(document.documentElement.lang||'it').slice(0,2);if(l==='it')return rvDataIt(d);try{var t=d.toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'});return t.charAt(0).toUpperCase()+t.slice(1);}catch(e){return rvDataIt(d);}}
